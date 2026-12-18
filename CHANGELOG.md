@@ -6,6 +6,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+### Fixed
+
+- `LessThanCondition<T>`, `LessThanOrEqualCondition<T>`,
+  `GreaterThanCondition<T>`, and `GreaterThanOrEqualCondition<T>` no longer
+  return `true` when a compared value is `NaN`. They now follow IEEE 754, as
+  the .NET operators do, so any pair that contains `NaN` makes the condition
+  `false`. A single value is still always `true`.
+- The same four conditions now enumerate the source sequence once per
+  `BoolValue` read instead of three times.
+
 ## [1.6.0] — 2026-11-11
 
 ### Added
