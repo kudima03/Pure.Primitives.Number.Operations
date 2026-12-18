@@ -42,6 +42,11 @@ public sealed record GreaterThanOrEqualCondition<T> : IBool
         }
     }
 
+    public bool Equals(GreaterThanOrEqualCondition<T>? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

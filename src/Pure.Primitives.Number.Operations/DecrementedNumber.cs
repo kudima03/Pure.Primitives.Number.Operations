@@ -14,6 +14,11 @@ public sealed record DecrementedNumber<T> : INumber<T>
 
     public T NumberValue => _number.NumberValue - T.One;
 
+    public bool Equals(DecrementedNumber<T>? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

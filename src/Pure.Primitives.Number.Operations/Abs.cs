@@ -14,6 +14,11 @@ public sealed record Abs<T> : INumber<T>
 
     public T NumberValue => T.Abs(_number.NumberValue);
 
+    public bool Equals(Abs<T>? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

@@ -128,6 +128,24 @@ public sealed record LessThanOrEqualConditionTests
     }
 
     [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new LessThanOrEqualCondition<float>(new Float(10)).Equals(
+                new LessThanOrEqualCondition<float>(new Float(10))
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new LessThanOrEqualCondition<float>(new Float(10)).Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

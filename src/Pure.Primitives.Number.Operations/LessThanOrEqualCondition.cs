@@ -42,6 +42,11 @@ public sealed record LessThanOrEqualCondition<T> : IBool
         }
     }
 
+    public bool Equals(LessThanOrEqualCondition<T>? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

@@ -17,6 +17,11 @@ public sealed record Min<T> : INumber<T>
             ? throw new ArgumentException()
             : _numbers.Min(x => x.NumberValue)!;
 
+    public bool Equals(Min<T>? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

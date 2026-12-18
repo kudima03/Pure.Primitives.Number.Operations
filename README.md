@@ -60,6 +60,7 @@ The ordering conditions and `IsNonNegativeCondition<T>` follow IEEE 754, as the 
 
 - **Lazy** — values are computed on every `.NumberValue` / `.BoolValue` access; no state is cached internally.
 - **Composable** — every operation result is itself an `INumber<T>` or `IBool`, so operations nest freely.
+- **No record equality** — `Equals`, `GetHashCode` and `ToString` throw `NotSupportedException`; compare `.NumberValue` / `.BoolValue` instead.
 - **Overflow-safe** — `CheckForOverflowUnderflow=true`; arithmetic that overflows throws `OverflowException`.
 - **AOT-compatible** — `IsAotCompatible=true`; all types work with Native AOT.
 

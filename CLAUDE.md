@@ -34,7 +34,9 @@ This is a **value-object operations library** for the Pure ecosystem. Every file
 - `GreaterThanCondition<T>`, `GreaterThanOrEqualCondition<T>` — descending order checks
 - `IsNonNegativeCondition<T>` — sign check against `T.Zero`
 
-All values are **lazy** — computed on every `.NumberValue` / `.BoolValue` access, never cached. `GetHashCode()` and `ToString()` intentionally throw `NotSupportedException`.
+All values are **lazy** — computed on every `.NumberValue` / `.BoolValue` access, never cached. `Equals()`, `GetHashCode()` and `ToString()` intentionally throw `NotSupportedException`.
+
+**NaN:** the ordering conditions follow IEEE 754, so any pair containing `NaN` is `false`. `EqualCondition<T>`, `NotEqualCondition<T>`, `Min<T>` and `Max<T>` follow `Equals`/`CompareTo` instead; see the README table.
 
 **Overflow:** `CheckForOverflowUnderflow=true` — arithmetic that overflows throws `OverflowException`. Tests assert this explicitly.
 

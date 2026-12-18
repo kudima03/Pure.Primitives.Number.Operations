@@ -17,6 +17,11 @@ public sealed record Max<T> : INumber<T>
             ? throw new ArgumentException()
             : _numbers.Max(x => x.NumberValue)!;
 
+    public bool Equals(Max<T>? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

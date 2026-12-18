@@ -18,6 +18,11 @@ public sealed record NotEqualCondition<T> : IBool
             ? throw new ArgumentException()
             : _values.DistinctBy(x => x.NumberValue).Count() > 1;
 
+    public bool Equals(NotEqualCondition<T>? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

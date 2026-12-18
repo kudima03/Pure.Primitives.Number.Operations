@@ -15,6 +15,11 @@ public sealed record IsNonNegativeCondition<T> : IBool
 
     bool IBool.BoolValue => _value.NumberValue >= T.Zero;
 
+    public bool Equals(IsNonNegativeCondition<T>? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();
