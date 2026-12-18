@@ -17,28 +17,34 @@ public sealed record LessThanCondition<T> : IBool
     {
         get
         {
-            if (!_values.Any())
+            using IEnumerator<INumber<T>> enumerator = _values.GetEnumerator();
+
+            if (!enumerator.MoveNext())
             {
                 throw new ArgumentException();
             }
 
-            IEnumerable<T> numbers = _values.Select(x => x.NumberValue);
+            T previous = enumerator.Current.NumberValue;
 
-            //Stryker disable once linq
-            T previousNumber = numbers.First();
-
-            foreach (T number in numbers.Skip(1))
+            while (enumerator.MoveNext())
             {
-                if (previousNumber >= number)
+                T current = enumerator.Current.NumberValue;
+
+                if (!(previous < current))
                 {
                     return false;
                 }
 
-                previousNumber = number;
+                previous = current;
             }
 
             return true;
         }
+    }
+
+    public bool Equals(LessThanCondition<T>? other)
+    {
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

@@ -6,6 +6,27 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+### Changed
+
+- **Breaking:** `Equals` now throws `NotSupportedException` on every type, as
+  `GetHashCode` and `ToString` already did. Previously, two instances built
+  from equal numbers could silently compare as different. This also affects
+  `==` and `!=` between two different instances of the same concrete type, and
+  `x == null` on a non-null variable of a concrete type. Compare `NumberValue`
+  or `BoolValue` instead, and use `x is null`.
+
+### Fixed
+
+- `LessThanCondition<T>`, `LessThanOrEqualCondition<T>`,
+  `GreaterThanCondition<T>`, and `GreaterThanOrEqualCondition<T>` no longer
+  return `true` when a compared value is `NaN`. They now follow IEEE 754, as
+  the .NET operators do, so any pair that contains `NaN` makes the condition
+  `false`. A single value is still always `true`.
+- The same four conditions now enumerate the source sequence once per
+  `BoolValue` read instead of three times.
+
 ## [1.6.0] — 2026-11-11
 
 ### Added

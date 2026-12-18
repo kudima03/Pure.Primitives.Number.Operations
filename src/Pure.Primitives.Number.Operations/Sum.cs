@@ -17,6 +17,11 @@ public sealed record Sum<T> : INumber<T>
             .Select(number => number.NumberValue)
             .Aggregate(T.Zero, (number1, number2) => number1 + number2);
 
+    public bool Equals(Sum<T>? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

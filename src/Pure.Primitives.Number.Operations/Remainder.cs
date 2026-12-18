@@ -19,6 +19,11 @@ public sealed record Remainder<T> : INumber<T>
                 .Select(x => x.NumberValue)
                 .Aggregate((number1, number2) => number1 % number2);
 
+    public bool Equals(Remainder<T>? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

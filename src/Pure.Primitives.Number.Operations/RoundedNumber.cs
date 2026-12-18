@@ -14,6 +14,11 @@ public sealed record RoundedNumber<T> : INumber<T>
 
     public T NumberValue => T.Round(_number.NumberValue);
 
+    public bool Equals(RoundedNumber<T>? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

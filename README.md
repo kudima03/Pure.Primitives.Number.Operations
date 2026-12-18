@@ -41,10 +41,26 @@ Composable number operations for the **Pure** ecosystem — arithmetic and compa
 | `GreaterThanOrEqualCondition<T>` | True when values are non-increasing (each ≥ next) |
 | `IsNonNegativeCondition<T>` | True when the value is greater than or equal to `T.Zero` |
 
+### NaN
+
+For floating-point types (`double`, `float`, `Half`), every type treats `NaN` as follows:
+
+| Type | Result when a value is `NaN` |
+|------|------------------------------|
+| `LessThanCondition<T>`, `LessThanOrEqualCondition<T>`, `GreaterThanCondition<T>`, `GreaterThanOrEqualCondition<T>` | `false` for two or more values, because every comparison with `NaN` is false; `true` for a single value, which has nothing to compare with |
+| `IsNonNegativeCondition<T>` | `false` |
+| `EqualCondition<T>`, `NotEqualCondition<T>` | `NaN` is equal to `NaN` and differs from every other value |
+| `Min<T>` | `NaN` |
+| `Max<T>` | `NaN` is ignored, unless every value is `NaN` |
+| `Sum<T>`, `Difference<T>`, `Product<T>`, `Quotient<T>`, `Remainder<T>`, `Abs<T>`, `IncrementedNumber<T>`, `DecrementedNumber<T>`, `RoundedNumber<T>` | `NaN` |
+
+The ordering conditions and `IsNonNegativeCondition<T>` follow IEEE 754, as the .NET operators do. `EqualCondition<T>`, `NotEqualCondition<T>`, `Min<T>` and `Max<T>` follow `Equals` and `CompareTo` of the .NET types instead, where `NaN` is equal to itself and lower than every other value. So for two `NaN` values `EqualCondition<T>` is `true`, while `LessThanOrEqualCondition<T>` is `false`.
+
 ## Design Principles
 
 - **Lazy** — values are computed on every `.NumberValue` / `.BoolValue` access; no state is cached internally.
 - **Composable** — every operation result is itself an `INumber<T>` or `IBool`, so operations nest freely.
+- **No record equality** — `Equals`, `GetHashCode` and `ToString` throw `NotSupportedException`; compare `.NumberValue` / `.BoolValue` instead.
 - **Overflow-safe** — `CheckForOverflowUnderflow=true`; arithmetic that overflows throws `OverflowException`.
 - **AOT-compatible** — `IsAotCompatible=true`; all types work with Native AOT.
 
